@@ -24,14 +24,12 @@ jobs:
           channel: stable
           cache: true
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Android SDK paketleri
+      - name: Android SDK lisanslari ve paketler (hazir SDK kullanilir)
         shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-35" "platforms;android-34" "build-tools;34.0.0"
-
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "platforms;android-34" "build-tools;34.0.0"
       - name: Eksik Android dosyalarını tamamla
         shell: bash
         run: |
