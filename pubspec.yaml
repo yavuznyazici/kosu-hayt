@@ -25,5 +25,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+# Flutter 3.24.5 ile uyumlu kalmak için: package_info_plus 9.x yeni Flutter
+# gerektirir (Android derlemesi "Could not get unknown property 'flutter'" hatası verir).
+dependency_overrides:
+  package_info_plus: ^8.1.2
+
 flutter:
   uses-material-design: true
