@@ -11,24 +11,28 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  provider: ^6.1.2
-  sqflite: ^2.3.3+1
-  path: ^1.9.0
-  path_provider: ^2.1.4
-  flutter_local_notifications: ^17.2.3
-  timezone: ^0.9.4
-  wakelock_plus: ^1.2.8
-  share_plus: ^10.0.2
-  file_picker: ^8.1.2
+  provider: 6.1.2
+  sqflite: 2.3.3+1
+  path: 1.9.0
+  path_provider: 2.1.4
+  flutter_local_notifications: 17.2.3
+  timezone: 0.9.4
+  wakelock_plus: 1.2.8
+  share_plus: 10.0.2
+  file_picker: 8.1.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-# Flutter 3.24.5 ile uyumlu kalmak için: package_info_plus 9.x yeni Flutter
-# gerektirir (Android derlemesi "Could not get unknown property 'flutter'" hatası verir).
+# Flutter 3.24.5 ile uyumlu kalmak için Android kodu içeren paketlerin
+# (doğrudan ve dolaylı) sürümleri sabitlenir. Yeni sürümler "flutter" Gradle
+# özelliğini bekler ve bu Flutter sürümünde derleme hatası verir.
 dependency_overrides:
-  package_info_plus: ^8.1.2
+  package_info_plus: 8.0.2
+  sqflite_android: 2.4.0
+  path_provider_android: 2.2.10
+  flutter_plugin_android_lifecycle: 2.0.23
 
 flutter:
   uses-material-design: true
